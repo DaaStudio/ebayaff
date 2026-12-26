@@ -53,13 +53,11 @@
   .brand-mark {
     width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; 
     background: var(--card); border: 1px solid var(--border); position: relative; overflow: hidden;
+    padding: 4px; box-sizing: border-box;
   }
-  .brand-mark::before {
-    content: ""; position: absolute; width: 100%; height: 100%;
-    background: conic-gradient(from 0deg, var(--brand) 0deg 90deg, var(--brand2) 90deg 180deg, var(--brand3) 180deg 270deg, var(--brand4) 270deg 360deg);
-    opacity: 0.2;
+  .brand-mark img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
   }
-  .brand-mark span { font-weight: 900; font-size: 1.1rem; color: var(--text); z-index: 1; letter-spacing: -0.05em; }
   .brand-title { font-size:1rem; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2; }
   .brand-title b { color: var(--brand); }
 
@@ -249,7 +247,9 @@
 
 <header>
   <div class="brand">
-    <div class="brand-mark"><span>AM</span></div>
+    <div class="brand-mark">
+      <img src="logo.png" alt="Logo">
+    </div>
     <div class="brand-title">Affiliate <b>Marketing</b></div>
   </div>
 </header>
@@ -403,7 +403,7 @@
 (function () {
   "use strict";
 
-  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.DaaStudio.WalmartAffiliate";
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.DaaStudio.Ebayshoppingguide";
 
   var GROUPS = [
     { key: "motors", icon: "🚗", items: [
