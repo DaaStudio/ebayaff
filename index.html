@@ -1,1 +1,1058 @@
-a
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0064d2">
+<title>Affiliate Marketing</title>
+<style>
+  :root {
+    --bg: #0a0e1a; --bg2: #111827; --card: #1f2937; --card2: #374151;
+    --text: #f9fafb; --text-dim: #9ca3af; 
+    --brand: #0064d2; --brand2: #e53238; --brand3: #f5af02; --brand4: #86b817;
+    --brand-soft: rgba(0, 100, 210, 0.15); 
+    --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.15);
+    --shadow: rgba(0,0,0,0.6); --header-bg: rgba(10, 14, 26, 0.85);
+    --modal-bg: #1f2937; --success: #10b981;
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc; --bg2: #e2e8f0; --card: #ffffff; --card2: #f1f5f9;
+    --text: #0f172a; --text-dim: #64748b; 
+    --brand: #0064d2; --brand2: #e53238; --brand3: #f5af02; --brand4: #86b817;
+    --brand-soft: rgba(0, 100, 210, 0.08); 
+    --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.15);
+    --shadow: rgba(0,0,0,0.08); --header-bg: rgba(248, 250, 252, 0.85);
+    --modal-bg: #ffffff; --success: #059669;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); transition: background .35s ease, color .35s ease;
+    overflow-x:hidden; min-height:100vh; padding-bottom: 84px;
+  }
+  .bg-layer {
+    position: fixed; inset:0; z-index:-1; overflow:hidden;
+    background: radial-gradient(800px 400px at 90% -10%, rgba(0, 100, 210, 0.15), transparent 60%),
+                radial-gradient(600px 300px at 10% 90%, rgba(229, 50, 56, 0.10), transparent 60%),
+                linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+  }
+  .bg-layer .grid {
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 70%); opacity:.7;
+  }
+  header {
+    position: sticky; top:0; z-index: 60; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    background: var(--header-bg); border-bottom: 1px solid var(--border);
+    padding: 14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; 
+    background: var(--card); border: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .brand-mark::before {
+    content: ""; position: absolute; width: 100%; height: 100%;
+    background: conic-gradient(from 0deg, var(--brand) 0deg 90deg, var(--brand2) 90deg 180deg, var(--brand3) 180deg 270deg, var(--brand4) 270deg 360deg);
+    opacity: 0.2;
+  }
+  .brand-mark span { font-weight: 900; font-size: 1.1rem; color: var(--text); z-index: 1; letter-spacing: -0.05em; }
+  .brand-title { font-size:1rem; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2; }
+  .brand-title b { color: var(--brand); }
+
+  .page { display:none; }
+  .page.active { display:block; animation: pageIn .35s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes pageIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+
+  .hero { position: relative; padding: 32px 18px 24px; max-width: 1100px; margin: 0 auto; text-align:center; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px; padding: 7px 14px; border-radius:999px;
+    background: var(--brand-soft); border:1px solid rgba(0, 100, 210, 0.3);
+    color: var(--brand); font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-bottom: 16px;
+  }
+  .hero-badge .dot { width:8px; height:8px; border-radius:50%; background: var(--brand2); box-shadow: 0 0 12px var(--brand2); animation: blink 1.8s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+  .hero h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 900; letter-spacing:-0.04em; line-height:1.1; margin-bottom: 14px; }
+  .hero h1 .accent { 
+    background: linear-gradient(120deg, var(--brand) 0%, var(--brand2) 50%, var(--brand3) 100%); 
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; 
+  }
+  .hero p { color: var(--text-dim); font-size:.95rem; max-width: 580px; margin: 0 auto; line-height:1.65; }
+
+  .quick-strip {
+    max-width: 1100px; margin: 8px auto 0; padding: 0 18px 8px;
+    display:flex; gap:12px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .quick-strip::-webkit-scrollbar { display:none; }
+  .quick-chip {
+    flex-shrink:0; display:flex; align-items:center; gap:8px;
+    padding: 10px 16px; border-radius:12px;
+    background: var(--card); border:1px solid var(--border); color: var(--text);
+    font-size:.8rem; font-weight:700; cursor:pointer; transition: all .25s ease;
+  }
+  .quick-chip:hover, .quick-chip:active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); transform: translateY(-2px); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 18px 40px; }
+  .sec-head { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin: 32px 0 16px; }
+  .sec-title { display:flex; align-items:center; gap:10px; }
+  .sec-title .bar { width:4px; height:24px; border-radius:4px; background: linear-gradient(180deg, var(--brand), var(--brand2)); }
+  .sec-title h2 { font-size:1.15rem; font-weight:850; letter-spacing:-0.02em; }
+  .sec-count { font-size:.72rem; color: var(--text-dim); background: var(--card); border:1px solid var(--border); padding: 5px 12px; border-radius:999px; font-weight:700; }
+  .sec-actions { display:flex; gap:8px; }
+  .mini-btn {
+    padding: 8px 14px; border-radius:10px; border:1px solid var(--border); background: var(--card);
+    color: var(--text-dim); font-size:.72rem; font-weight:800; cursor:pointer; transition: all .2s ease;
+  }
+  .mini-btn:hover { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); }
+
+  .featured { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media(min-width:640px) { .featured { grid-template-columns: repeat(4, 1fr); } }
+  .feat-card {
+    display:flex; flex-direction:column; gap:10px; padding: 18px 16px; border-radius: 16px;
+    background: var(--card); border:1px solid var(--border); border-top: 3px solid var(--brand);
+    color: var(--text); position:relative; overflow:hidden; cursor:pointer; text-align:left;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .feat-card:hover { transform: translateY(-4px); border-color: rgba(0, 100, 210, 0.4); box-shadow: 0 12px 30px var(--shadow); }
+  .feat-card:active { transform: scale(0.97); }
+  .feat-icon { width:46px; height:46px; border-radius:12px; display:grid; place-items:center; font-size:1.4rem; background: var(--brand-soft); border:1px solid rgba(0, 100, 210, 0.2); }
+  .feat-name { font-size:.86rem; font-weight:800; line-height:1.3; }
+  .feat-go { font-size:.72rem; font-weight:800; color: var(--brand2); display:flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:.05em; }
+
+  .acc-list { display:flex; flex-direction:column; gap:12px; }
+  .acc-item { border:1px solid var(--border); border-radius:16px; background: var(--card); overflow:hidden; transition: border-color .25s ease, box-shadow .25s ease; }
+  .acc-item.open { border-color: var(--brand); border-left: 4px solid var(--brand); box-shadow: 0 8px 24px var(--shadow); }
+  .acc-head {
+    width:100%; display:flex; align-items:center; gap:14px; padding: 16px;
+    background:none; border:none; color: var(--text); cursor:pointer; text-align:left; min-width:0;
+    transition: background .2s ease;
+  }
+  .acc-head:hover { background: var(--card2); }
+  .acc-ico {
+    width:44px; height:44px; border-radius:12px; flex-shrink:0; display:grid; place-items:center; font-size:1.3rem;
+    background: linear-gradient(135deg, rgba(0, 100, 210, 0.15), rgba(229, 50, 56, 0.1)); border:1px solid var(--border);
+  }
+  .acc-body-wrap { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .acc-name { font-size:.92rem; font-weight:800; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .acc-sub { font-size:.7rem; font-weight:800; color: var(--brand3); text-transform:uppercase; letter-spacing:.06em; }
+  .acc-count { font-size:.72rem; font-weight:800; color: var(--text-dim); background: var(--card2); border:1px solid var(--border); padding: 4px 10px; border-radius:999px; flex-shrink:0; }
+  .acc-chevron { flex-shrink:0; font-size:.85rem; color: var(--text-dim); transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); color: var(--brand); }
+  .acc-panel { max-height:0; overflow:hidden; transition: max-height .4s cubic-bezier(0.16, 1, 0.3, 1); }
+  .sub-link {
+    display:flex; align-items:center; gap:12px; padding: 14px 16px 14px 24px;
+    border-top:1px solid var(--border); color: var(--text); text-decoration:none;
+    font-size:.85rem; font-weight:650; transition: background .2s ease, color .2s ease;
+  }
+  .sub-link:hover, .sub-link:active { background: var(--card2); color: var(--brand); }
+  .sub-bullet { width:6px; height:6px; border-radius:50%; background: var(--brand); opacity:.6; flex-shrink:0; }
+  .sub-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sub-go { color: var(--brand2); font-size:.8rem; font-weight:900; flex-shrink:0; }
+  .sub-share {
+    width:32px; height:32px; border-radius:10px; flex-shrink:0; border:1px solid var(--border);
+    background: transparent; color: var(--text-dim); font-size:.85rem; display:grid; place-items:center; cursor:pointer; transition: all .2s ease;
+  }
+  .sub-share:hover { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); }
+  .sub-share:active { transform: scale(0.85); }
+
+  .promo-wrap { margin-top: 20px; display:flex; flex-direction:column; gap: 14px; }
+  .promo-empty { text-align:center; padding: 60px 22px; background: var(--card); border:1px dashed var(--border-strong); border-radius: 20px; }
+  .promo-empty .pe-icon { font-size: 3.6rem; margin-bottom: 16px; display:inline-block; animation: bob 2.8s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .promo-empty h3 { font-size:1.15rem; margin-bottom:10px; }
+  .promo-empty p { color: var(--text-dim); font-size:.9rem; line-height:1.65; max-width: 420px; margin: 0 auto; }
+
+  .info-block { margin-bottom: 24px; }
+  .info-block:last-child { margin-bottom:0; }
+  .info-block-head { display:flex; align-items:center; gap:10px; font-size:1.05rem; font-weight:800; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .info-card { background: var(--card); border:1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .info-card p { color: var(--text-dim); font-size:.92rem; line-height:1.75; margin-bottom: 12px; }
+  .info-card p:last-child { margin-bottom:0; }
+  .rate-card { text-align:center; }
+  .rate-card .sub { color: var(--text-dim); font-size:.88rem; margin-bottom: 18px; }
+  .stars { display:flex; justify-content:center; gap:12px; font-size:2.2rem; line-height:1; margin: 6px 0 20px; }
+  .stars .star { cursor:pointer; color: var(--text-dim); opacity:.35; transition: transform .15s ease, color .2s ease, opacity .2s ease; user-select:none; }
+  .stars .star.hovered, .stars .star.lit { color: var(--brand3); opacity:1; text-shadow: 0 0 20px rgba(245, 175, 2, 0.5); }
+  .stars .star.hovered { transform: scale(1.2); }
+  .rate-btn { display:inline-flex; align-items:center; gap:8px; padding: 14px 26px; border-radius: 12px; background: linear-gradient(135deg, var(--brand), #0051a8); color:#fff; font-weight:800; font-size:.9rem; border:none; cursor:pointer; box-shadow: 0 8px 24px rgba(0, 100, 210, 0.35); transition: transform .15s ease; }
+  .rate-btn:active { transform: scale(0.95); }
+  .contact-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .contact-left { display:flex; align-items:center; gap:12px; min-width:0; flex:1 1 160px; }
+  .contact-ico { width:42px; height:42px; border-radius:12px; flex-shrink:0; background: linear-gradient(135deg, var(--brand), var(--brand2)); display:grid; place-items:center; font-size:1.1rem; color:#fff; }
+  .contact-mail { font-size:.88rem; font-weight:700; color: var(--text); text-decoration:none; word-break:break-all; }
+  .contact-mail:hover { color: var(--brand); }
+  .copy-btn { display:flex; align-items:center; gap:6px; padding: 10px 16px; border-radius:10px; border:1px solid var(--border); background: var(--card2); color: var(--text); font-size:.78rem; font-weight:750; cursor:pointer; transition: transform .15s ease, background .2s ease; }
+  .copy-btn:active { transform: scale(0.93); }
+  .copy-btn.copied { background: var(--success); color:#fff; border-color: var(--success); }
+  .warn-card { display:flex; gap:14px; align-items:flex-start; border:1px solid rgba(0, 100, 210, 0.3); background: var(--brand-soft); border-radius: 14px; padding: 18px; }
+  .warn-ico { font-size:1.4rem; flex-shrink:0; animation: bob 2.8s ease-in-out infinite; }
+  .warn-card p { font-size:.88rem; line-height:1.65; }
+  .warn-card p b { color: var(--brand); }
+  .legal-row { display:flex; gap:12px; flex-wrap:wrap; }
+  .legal-btn { flex:1; min-width:140px; padding: 16px; border-radius:12px; border:1px solid var(--border); background: var(--card); color: var(--text); font-weight:750; font-size:.85rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition: all .2s ease; }
+  .legal-btn:hover { background: var(--card2); border-color: var(--brand); color: var(--brand); }
+  .legal-btn:active { transform: scale(0.97); }
+
+  .bottom-nav {
+    position: fixed; bottom:0; left:0; right:0; z-index: 55; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    background: var(--header-bg); border-top: 1px solid var(--border);
+    display:flex; justify-content:space-around; align-items:center; padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
+  }
+  .nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding: 8px 2px; background:none; border:none; color: var(--text-dim); font-size:.65rem; font-weight:750; cursor:pointer; transition: color .2s ease, transform .15s ease; position:relative; }
+  .nav-btn .ni { font-size:1.25rem; line-height:1; }
+  .nav-btn.active { color: var(--brand); }
+  .nav-btn.active::after { content:""; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%); width:20px; height:3px; border-radius:4px; background: linear-gradient(90deg, var(--brand), var(--brand2)); }
+  .nav-btn:active { transform: scale(0.92); }
+
+  .modal-ov { position: fixed; inset:0; z-index: 100; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display:none; align-items:center; justify-content:center; padding: 16px; }
+  .modal-ov.open { display:flex; }
+  .modal { background: var(--modal-bg); border:1px solid var(--border); border-radius: 20px; max-width: 640px; width:100%; max-height: 88vh; display:flex; flex-direction:column; box-shadow: 0 40px 100px rgba(0,0,0,0.6); animation: modalIn .3s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes modalIn { from{transform:scale(0.92) translateY(20px); opacity:0;} to{transform:none; opacity:1;} }
+  .modal-head { display:flex; align-items:center; justify-content:space-between; padding: 18px 20px; border-bottom:1px solid var(--border); flex-shrink:0; }
+  .modal-head h2 { font-size:1.08rem; }
+  .modal-close { width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background: var(--card); color: var(--text); font-size:1rem; cursor:pointer; display:grid; place-items:center; flex-shrink:0; transition: background .2s; }
+  .modal-close:hover { background: var(--card2); }
+  .modal-close:active { transform: scale(0.9); }
+  .modal-body { padding: 20px; overflow-y:auto; font-size:.92rem; line-height:1.75; color: var(--text-dim); }
+  .modal-body h4 { color: var(--text); margin: 16px 0 8px; font-size:.95rem; }
+  .modal-body h4:first-child { margin-top:0; }
+  .modal-body p { margin-bottom: 12px; }
+  .modal-body strong { color: var(--text); }
+
+  .settings-block { margin-bottom: 24px; }
+  .settings-block:last-child { margin-bottom:0; }
+  .settings-lbl { font-size:.76rem; font-weight:800; color: var(--text-dim); text-transform:uppercase; letter-spacing:.08em; margin-bottom: 12px; }
+  .theme-row { display:flex; align-items:center; justify-content:space-between; background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .theme-row span { font-size:.92rem; font-weight:750; }
+  .switch { position:relative; width:56px; height:32px; background: var(--card2); border:1px solid var(--border); border-radius:999px; cursor:pointer; transition: background .25s ease; flex-shrink:0; }
+  .switch::after { content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background: var(--text-dim); transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), background .25s ease; }
+  .switch.on { background: var(--brand); border-color: var(--brand); }
+  .switch.on::after { transform: translateX(24px); background:#fff; }
+  .lang-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .lang-btn { display:flex; align-items:center; gap:10px; padding: 14px 16px; border-radius:12px; border:1px solid var(--border); background: var(--card); color: var(--text); font-size:.86rem; font-weight:650; cursor:pointer; text-align:left; transition: all .2s ease; }
+  .lang-btn:active { transform: scale(0.96); }
+  .lang-btn.active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); font-weight:800; }
+  .lang-btn .flag { font-size:1.15rem; line-height:1; }
+
+  .toast { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--success); color:#fff; padding: 14px 24px; border-radius:12px; font-size:.86rem; font-weight:750; box-shadow: 0 12px 32px rgba(16,185,129,0.4); z-index: 200; opacity:0; transition: all .35s cubic-bezier(0.16, 1, 0.3, 1); pointer-events:none; max-width: 88vw; text-align:center; line-height:1.4; }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity:1; }
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius:10px; }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"><div class="grid"></div></div>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark"><span>AM</span></div>
+    <div class="brand-title">Affiliate <b>Marketing</b></div>
+  </div>
+</header>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">Global Marketplace</span></div>
+    <h1><span data-i18n="heroTitle1">Discover the Best,</span> <span class="accent" data-i18n="heroTitle2">Shop Smarter</span></h1>
+    <p data-i18n="heroSub">Explore curated departments and exclusive deals — all through our affiliate links in one seamless place.</p>
+  </section>
+  <div class="quick-strip" id="quickStrip"></div>
+  <div class="container">
+    <div class="sec-head"><div class="sec-title"><span class="bar"></span><h2 data-i18n="featured">Featured</h2></div></div>
+    <div class="featured" id="featuredGrid"></div>
+    <div class="sec-head">
+      <div class="sec-title"><span class="bar"></span><h2 data-i18n="allCategories">All Departments</h2></div>
+      <div class="sec-actions">
+        <span class="sec-count" id="catCount"></span>
+        <button class="mini-btn" id="expandAllBtn" type="button" data-i18n="expandAll">Expand All</button>
+        <button class="mini-btn" id="collapseAllBtn" type="button" data-i18n="collapseAll">Collapse</button>
+      </div>
+    </div>
+    <div class="acc-list" id="accList"></div>
+  </div>
+</div>
+
+<div class="page" id="page-promo">
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">Global Marketplace</span></div>
+    <h1 data-i18n="promoTitle">Promo Codes</h1>
+    <p data-i18n="promoSub">Exclusive promo codes for Affiliate Marketing. Check back soon!</p>
+  </section>
+  <div class="container">
+    <div class="sec-head"><div class="sec-title"><span class="bar"></span><h2 data-i18n="promoActive">Active Promo Codes</h2></div></div>
+    <div class="promo-wrap" id="promoList"></div>
+  </div>
+</div>
+
+<div class="page" id="page-info">
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">Global Marketplace</span></div>
+    <h1 data-i18n="infoPageTitle">About & Info</h1>
+    <p data-i18n="infoPageSub">Learn more about the app and get in touch.</p>
+  </section>
+  <div class="container">
+    <div class="info-block">
+      <div class="info-block-head">📦 <span data-i18n="infoSectionTitle">App Purpose</span></div>
+      <div class="info-card">
+        <p data-i18n="infoText">This app gives you fast access to the best shopping deals through affiliate links. Our goal is to simplify discovery and bring the top offers together in one place.</p>
+        <p data-i18n="infoShareText">Share campaigns with your friends and unlock savings together! The more people you share with, the more deals everyone can benefit from.</p>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-head">⭐ <span data-i18n="rateTitle">Rate the App</span></div>
+      <div class="info-card rate-card">
+        <p class="sub" data-i18n="rateSub">If you like our app, give us 5 stars on Google Play!</p>
+        <div class="stars" id="stars">
+          <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+        </div>
+        <button class="rate-btn" id="rateBtn" type="button"><span>▶</span> <span data-i18n="rateBtn">Rate on Google Play</span></button>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-head">✉️ <span data-i18n="contactTitle">Contact</span></div>
+      <div class="info-card">
+        <div class="contact-row">
+          <div class="contact-left">
+            <div class="contact-ico">✉️</div>
+            <a class="contact-mail" href="mailto:daastudio42@gmail.com">daastudio42@gmail.com</a>
+          </div>
+          <button class="copy-btn" id="copyBtn" type="button">📋 <span data-i18n="copy">Copy</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-head">⚠️ <span data-i18n="importantTitle">Important</span></div>
+      <div class="warn-card">
+        <div class="warn-ico">⚠️</div>
+        <p><b data-i18n="importantBold">Keep the app always up to date.</b> <span data-i18n="importantText">Deals and links are regularly updated. Make sure you are using the latest version.</span></p>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-head">📄 <span data-i18n="legalTitle">Legal</span></div>
+      <div class="legal-row">
+        <button class="legal-btn" type="button" data-modal="privacy">🔒 <span data-i18n="privacy">Privacy Policy</span></button>
+        <button class="legal-btn" type="button" data-modal="terms">📄 <span data-i18n="terms">Terms & Conditions</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" type="button" data-page="home"><span class="ni">🏠</span><span data-i18n="navHome">Home</span></button>
+  <button class="nav-btn" type="button" data-page="promo"><span class="ni">🎟️</span><span data-i18n="navPromo">Promo</span></button>
+  <button class="nav-btn" type="button" data-page="info"><span class="ni">ℹ️</span><span data-i18n="navInfo">Info</span></button>
+  <button class="nav-btn" type="button" id="settingsBtn"><span class="ni">⚙️</span><span data-i18n="settingsTitle">Settings</span></button>
+</nav>
+
+<div class="modal-ov" id="settingsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="settingsTitle">Settings</h2>
+      <button class="modal-close" type="button" data-close="settings">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-block">
+        <div class="settings-lbl" data-i18n="appearance">Appearance</div>
+        <div class="theme-row">
+          <span data-i18n="darkMode">Dark Mode</span>
+          <div class="switch" id="themeSwitch"></div>
+        </div>
+      </div>
+      <div class="settings-block">
+        <div class="settings-lbl" data-i18n="appBehavior">App Behavior</div>
+        <div class="theme-row">
+          <span id="appModeLabel" data-i18n="openInMedia">Open in Media</span>
+          <div class="switch" id="appModeSwitch"></div>
+        </div>
+      </div>
+      <div class="settings-block">
+        <div class="settings-lbl" data-i18n="language">Language</div>
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-ov" id="privacyModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="privacy">Privacy Policy</h2>
+      <button class="modal-close" type="button" data-close="privacy">✕</button>
+    </div>
+    <div class="modal-body" id="privacyBody"></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="termsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="terms">Terms & Conditions</h2>
+      <button class="modal-close" type="button" data-close="terms">✕</button>
+    </div>
+    <div class="modal-body" id="termsBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.DaaStudio.WalmartAffiliate";
+
+  var GROUPS = [
+    { key: "motors", icon: "🚗", items: [
+      ["Motors", "https://www.ebay.com/b/Auto-Parts-and-Vehicles/6000/bn_1865334?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Auto Parts & Accessories", "https://www.ebay.com/b/Auto-Parts-Accessories/6028/bn_569479?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Vehicles & Trailers", "https://www.ebay.com/b/Other-Vehicles-Trailers/6038/bn_1865426?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Motorcycles", "https://www.ebay.com/b/Motorcycles/6024/bn_1865434?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Automotive Tools & Supplies", "https://www.ebay.com/b/Automotive-Tools-Supplies/34998/bn_1865501?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Powersport Vehicles", "https://www.ebay.com/b/Powersport-Vehicles/66466/bn_1865239?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Boats", "https://www.ebay.com/b/Boats/26429/bn_1865510?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Car & Truck Safety & Security Accessories", "https://www.ebay.com/b/Car-Truck-Safety-Security-Accessories/262266/bn_557934?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "electronics", icon: "💻", items: [
+      ["Electronics", "https://www.ebay.com/b/Electronics/bn_7000259124?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Cameras & Photo", "https://www.ebay.com/b/Cameras-Photo/625/bn_1865546?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Cell Phones, Smart Watches & Accessories", "https://www.ebay.com/b/Cell-Phones-Smart-Watches-Accessories/15032/bn_1865441?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Computers, Tablets & Network Hardware", "https://www.ebay.com/b/Computers-Tablets-Network-Hardware/58058/bn_1865247?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Major Appliances, Parts & Accessories", "https://www.ebay.com/b/Major-Appliances-Parts-Accessories/20710/bn_1865562?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Surveillance & Smart Home Electronics", "https://www.ebay.com/b/Surveillance-Smart-Home-Electronics/185067/bn_115028425?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["TV, Video & Home Audio Electronics", "https://www.ebay.com/b/TV-Video-Home-Audio-Electronics/32852/bn_1648392?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Vehicle Electronics & GPS", "https://www.ebay.com/b/Vehicle-Electronics-GPS/3270/bn_887004?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Video Games & Consoles", "https://www.ebay.com/b/Video-Games-Consoles/1249/bn_1850232?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Virtual Reality Headsets, Parts & Accessories", "https://www.ebay.com/b/Virtual-Reality-Headsets-Parts-Accessories/183067/bn_55163233?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "collectibles", icon: "🎨", items: [
+      ["Collectibles & Art", "https://www.ebay.com/b/Collectibles-Art/bn_7000259855?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Antiques", "https://www.ebay.com/b/Antiques/20081/bn_1851017?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Art", "https://www.ebay.com/b/Art/550/bn_1853728?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Coins & Paper Money", "https://www.ebay.com/b/Coins-Paper-Money/11116/bn_1857806?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Collectibles", "https://www.ebay.com/b/Collectibles/1/bn_1858810?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Art & Craft Supplies", "https://www.ebay.com/b/Art-Craft-Supplies/14339/bn_1851051?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Dolls & Teddy Bears", "https://www.ebay.com/b/Dolls-Teddy-Bears/237/bn_1865477?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Entertainment Memorabilia", "https://www.ebay.com/b/Entertainment-Memorabilia/45100/bn_1859756?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Pottery & Glass", "https://www.ebay.com/b/Pottery-Glass/870/bn_1851615?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Sports Memorabilia, Fan Shop & Cards", "https://www.ebay.com/b/Sports-Memorabilia-Fan-Shop-Sports-Cards/64482/bn_1857919?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Stamps", "https://www.ebay.com/b/Stamps/260/bn_1865095?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "home", icon: "🏡", items: [
+      ["Home & Garden", "https://www.ebay.com/b/Home-Garden/11700/bn_1853126?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Bathroom Fixtures, Accessories & Supplies", "https://www.ebay.com/b/Bathroom-Fixtures-Accessories-Supplies/26677/bn_824323?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Bedding", "https://www.ebay.com/b/Bedding/20444/bn_1864382?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Candles & Home Fragrance", "https://www.ebay.com/b/Candles-Home-Fragrance/262975/bn_7118663322?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Food & Beverages", "https://www.ebay.com/b/Food-Beverages/14308/bn_1642947?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Fresh Cut Flowers & Supplies", "https://www.ebay.com/b/Fresh-Cut-Flowers-Supplies/178069/bn_1850253?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Home Furniture", "https://www.ebay.com/b/Home-Furniture/3197/bn_1642075?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Greeting Cards & Party Supplies", "https://www.ebay.com/b/Greeting-Cards-Party-Supplies/16086/bn_1650135?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Holiday & Seasonal Décor", "https://www.ebay.com/b/Holiday-Seasonal-Decor/170090/bn_1849734?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Home Décor", "https://www.ebay.com/b/Home-Decor/10033/bn_1849733?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Home Improvement", "https://www.ebay.com/b/Home-Improvement/159907/bn_1851980?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Household & Cleaning Supplies", "https://www.ebay.com/b/Household-Cleaning-Supplies/299/bn_1857080?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Kids' & Teens' Home Items", "https://www.ebay.com/b/Kids-Teens-Home-Items/176988/bn_866820?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Kitchen Fixtures", "https://www.ebay.com/b/Kitchen-Fixtures/177073/bn_7117210204?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Kitchen, Dining & Bar Supplies", "https://www.ebay.com/b/Kitchen-Dining-Bar-Supplies/20625/bn_1865564?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Lamps, Lighting & Ceiling Fans", "https://www.ebay.com/b/Lamps-Lighting-Ceiling-Fans/20697/bn_818527?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Major Appliances, Parts & Accessories", "https://www.ebay.com/b/Major-Appliances-Parts-Accessories/20710/bn_1865562?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Home & Garden Items", "https://www.ebay.com/b/Other-Home-Garden-Items/181076/bn_7203752?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Home Décor Pillows", "https://www.ebay.com/b/Home-Decor-Pillows/20563/bn_2311547?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Rugs & Carpets", "https://www.ebay.com/b/Rugs-Carpets/20571/bn_1642129?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["School Supplies", "https://www.ebay.com/b/School-Supplies/16092/bn_867378?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Surveillance & Smart Home Electronics", "https://www.ebay.com/b/Surveillance-Smart-Home-Electronics/185067/bn_115028425?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Tools & Workshop Equipment", "https://www.ebay.com/b/Tools-Workshop-Equipment/631/bn_1851815?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Wedding Supplies", "https://www.ebay.com/b/Wedding-Supplies/11827/bn_1309133?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Home & Garden Wholesale Lots", "https://www.ebay.com/b/Home-Garden-Wholesale-Lots/31605/bn_1865480?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Window Treatments & Hardware", "https://www.ebay.com/b/Window-Treatments-Hardware/63514/bn_1642853?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Yard, Garden & Outdoor Living Items", "https://www.ebay.com/b/Yard-Garden-Outdoor-Living-Items/159912/bn_1853607?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "clothing", icon: "👗", items: [
+      ["Clothing, Shoes & Accessories", "https://www.ebay.com/b/Clothing-Shoes-Accessories/11450/bn_1852545?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Clothing, Shoes & Accessories", "https://www.ebay.com/b/Baby-Clothing-Shoes-Accessories/260018/bn_7116420432?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Kids' Clothing, Shoes & Accessories", "https://www.ebay.com/b/Kids-Clothing-Shoes-Accessories/171146/bn_1642843?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Travel Luggage", "https://www.ebay.com/b/Travel-Luggage/16080/bn_1862578?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Men's Clothing, Shoes & Accessories", "https://www.ebay.com/b/Mens-Clothing-Shoes-Accessories/260012/bn_7116419459?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Specialty Clothing, Shoes & Accessories", "https://www.ebay.com/b/Specialty-Clothing-Shoes-Accessories/260033/bn_7116398838?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Women's Clothing, Shoes & Accessories", "https://www.ebay.com/b/Womens-Clothing-Shoes-Accessories/260010/bn_7116391826?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "toys", icon: "🧸", items: [
+      ["Toys & Hobbies", "https://www.ebay.com/b/Toys-Hobbies/220/bn_1865497?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Action Figures & Accessories", "https://www.ebay.com/b/Action-Figures-Accessories/246/bn_1648288?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Beanbag Plushies", "https://www.ebay.com/b/Beanbag-Plushies/49019/bn_1865544?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Building Toys", "https://www.ebay.com/b/Building-Toys/183446/bn_1865257?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Classic Toys", "https://www.ebay.com/b/Classic-Toys/19016/bn_1852070?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Collectible Card Games & Accessories", "https://www.ebay.com/b/Collectible-Card-Games-Accessories/2536/bn_1852210?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Diecast & Toy Vehicles", "https://www.ebay.com/b/Diecast-Toy-Vehicles/222/bn_1850842?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Educational Toys", "https://www.ebay.com/b/Educational-Toys/11731/bn_1850489?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Electronic, Battery & Wind-Up Toys", "https://www.ebay.com/b/Electronic-Battery-Wind-Up-Toys/19071/bn_1865242?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Fast Food & Cereal Toys", "https://www.ebay.com/b/Fast-Food-Cereal-Toys/19077/bn_1852214?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Games", "https://www.ebay.com/b/Games/233/bn_1849806?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Toy Marbles", "https://www.ebay.com/b/Toy-Marbles/58799/bn_1865515?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Model Trains", "https://www.ebay.com/b/Model-Trains/180250/bn_1642683?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Toy Models & Kits", "https://www.ebay.com/b/Toy-Models-Kits/1188/bn_1852447?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Outdoor Toys & Structures", "https://www.ebay.com/b/Outdoor-Toys-Structures/11743/bn_1849278?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Preschool Toys & Pretend Play", "https://www.ebay.com/b/Preschool-Toys-Pretend-Play/19169/bn_1864380?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Puzzles", "https://www.ebay.com/b/Puzzles/2613/bn_1865244?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["RC Model Vehicles, Toys & Control Line", "https://www.ebay.com/b/RC-Model-Vehicles-Toys-Control-Line/2562/bn_1851704?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Robot, Monster & Space Toys", "https://www.ebay.com/b/Robot-Monster-Space-Toys/19192/bn_1849094?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Slot Cars", "https://www.ebay.com/b/Slot-Cars/2616/bn_1865407?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Stuffed Animals", "https://www.ebay.com/b/Stuffed-Animals/436/bn_1850590?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Toy Soldiers", "https://www.ebay.com/b/Toy-Soldiers/2631/bn_1865422?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Toys", "https://www.ebay.com/b/Baby-Toys/19068/bn_1865476?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Video Games", "https://www.ebay.com/b/Video-Games/139973/bn_320034?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Vintage & Antique Toys", "https://www.ebay.com/b/Vintage-Antique-Toys/717/bn_1860860?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Toys & Hobbies Wholesale Lots", "https://www.ebay.com/b/Toys-Hobbies-Wholesale-Lots/40149/bn_1862259?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "sports", icon: "⚽", items: [
+      ["Sporting Goods", "https://www.ebay.com/b/Sporting-Goods/888/bn_1865031?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Boxing & MMA Equipment", "https://www.ebay.com/b/Boxing-MMA-Equipment/179767/bn_1865342?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Camping & Hiking Equipment", "https://www.ebay.com/b/Camping-Hiking-Equipment/16034/bn_1959887?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Cycling Equipment", "https://www.ebay.com/b/Cycling-Equipment/7294/bn_1848937?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Fishing Equipment & Supplies", "https://www.ebay.com/b/Fishing-Equipment-Supplies/1492/bn_1851047?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Fitness, Running & Yoga Equipment", "https://www.ebay.com/b/Fitness-Running-Yoga-Equipment/15273/bn_1855426?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Golf Equipment", "https://www.ebay.com/b/Golf-Equipment/1513/bn_1849088?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Hunting Equipment", "https://www.ebay.com/b/Hunting-Equipment/7301/bn_1865054?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Indoor Games", "https://www.ebay.com/b/Indoor-Games/36274/bn_1865104?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Sporting Goods", "https://www.ebay.com/b/Other-Sporting-Goods/310/bn_1865322?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Outdoor Sports", "https://www.ebay.com/b/Outdoor-Sports/159043/bn_1855398?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Sports Memorabilia, Fan Shop & Cards", "https://www.ebay.com/b/Sports-Memorabilia-Fan-Shop-Sports-Cards/64482/bn_1857919?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Tactical & Duty Gear", "https://www.ebay.com/b/Tactical-Duty-Gear/177890/bn_1865330?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Team Sports", "https://www.ebay.com/b/Team-Sports/159049/bn_1865097?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Tennis & Racquet Sports", "https://www.ebay.com/b/Tennis-Racquet-Sports/159134/bn_1865461?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Water Sports", "https://www.ebay.com/b/Water-Sports/159136/bn_1855031?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Sporting Goods Wholesale Lots", "https://www.ebay.com/b/Sporting-Goods-Wholesale-Lots/40146/bn_1865395?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Winter Sports", "https://www.ebay.com/b/Winter-Sports/36259/bn_1853285?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "books", icon: "📚", items: [
+      ["Books, Movies & Music", "https://www.ebay.com/b/Books-Movies-Music/bn_7000259849?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Books & Magazines", "https://www.ebay.com/b/Books-Magazines/267/bn_1854946?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Movies & TV", "https://www.ebay.com/b/Movies-TV/11232/bn_1857671?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Music", "https://www.ebay.com/b/Music/11233/bn_1861335?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Musical Instruments & Gear", "https://www.ebay.com/b/Musical-Instruments-Gear/619/bn_1865601?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "health", icon: "⚕️", items: [
+      ["Health & Beauty", "https://www.ebay.com/b/Health-Beauty/26395/bn_1865479?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Safety & Health Products", "https://www.ebay.com/b/Baby-Safety-Health-Products/20433/bn_1865603?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Bath & Body Products", "https://www.ebay.com/b/Bath-Body-Products/11838/bn_1850348?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Fragrances", "https://www.ebay.com/b/Fragrances/180345/bn_1853074?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Hair Care & Styling Products", "https://www.ebay.com/b/Hair-Care-Styling-Products/11854/bn_1855355?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Health Care Products", "https://www.ebay.com/b/Health-Care-Products/67588/bn_1865465?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Makeup Products", "https://www.ebay.com/b/Makeup-Products/31786/bn_1865570?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Massaging Equipment & Supplies", "https://www.ebay.com/b/Massaging-Equipment-Supplies/36447/bn_1865413?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Medical & Mobility", "https://www.ebay.com/b/Medical-Mobility/11778/bn_692642?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Manicure, Pedicure & Nail Care Products", "https://www.ebay.com/b/Manicure-Pedicure-Nail-Care-Products/47945/bn_223038?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Natural & Alternative Remedies", "https://www.ebay.com/b/Natural-Alternative-Remedies/67659/bn_1850575?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Oral Care Products", "https://www.ebay.com/b/Oral-Care-Products/31769/bn_695503?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Health & Beauty Products", "https://www.ebay.com/b/Other-Health-Beauty-Products/1277/bn_1852530?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Salon & Spa Equipment", "https://www.ebay.com/b/Salon-Spa-Equipment/177731/bn_223817?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Shaving & Hair Removal Products", "https://www.ebay.com/b/Shaving-Hair-Removal-Products/31762/bn_223821?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Skin Care Products", "https://www.ebay.com/b/Skin-Care-Products/11863/bn_1856572?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Sun Protection & Tanning Products", "https://www.ebay.com/b/Sun-Protection-Tanning-Products/31772/bn_1865511?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Tattoos & Body Art Products", "https://www.ebay.com/b/Tattoos-Body-Art-Products/33914/bn_1862403?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Vision Care Products", "https://www.ebay.com/b/Vision-Care-Products/31414/bn_1865451?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Vitamins & Lifestyle Supplements", "https://www.ebay.com/b/Vitamins-Lifestyle-Supplements/180959/bn_7203746?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Health & Beauty Wholesale Lots", "https://www.ebay.com/b/Health-Beauty-Wholesale-Lots/40965/bn_1865572?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "business", icon: "🏢", items: [
+      ["Business & Industrial", "https://www.ebay.com/b/Business-Industrial/12576/bn_1853744?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Industrial Adhesives, Sealants & Tapes", "https://www.ebay.com/b/Industrial-Adhesives-Sealants-Tapes/109471/bn_2313478?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Agriculture & Forestry Equipment", "https://www.ebay.com/b/Agriculture-Forestry-Equipment/11748/bn_1852430?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Industrial Building Materials & Supplies", "https://www.ebay.com/b/Industrial-Building-Materials-Supplies/41498/bn_2311290?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["CNC, Metalworking & Manufacturing", "https://www.ebay.com/b/CNC-Metalworking-Manufacturing/11804/bn_1861284?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Cleaning & Janitorial Supplies", "https://www.ebay.com/b/Cleaning-Janitorial-Supplies/46534/bn_2310820?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Electrical Equipment & Supplies", "https://www.ebay.com/b/Electrical-Equipment-Supplies/92074/bn_1852224?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Facility Maintenance & Safety", "https://www.ebay.com/b/Facility-Maintenance-Safety/11897/bn_2312357?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Industrial Fasteners & Hardware", "https://www.ebay.com/b/Industrial-Fasteners-Hardware/183900/bn_78213449?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Industrial Fuel & Energy Equipment", "https://www.ebay.com/b/Industrial-Fuel-Energy-Equipment/159693/bn_1865464?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["HVAC & Refrigeration", "https://www.ebay.com/b/HVAC-Refrigeration/42909/bn_2312341?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Healthcare, Lab & Dental", "https://www.ebay.com/b/Healthcare-Lab-Dental/11815/bn_1851782?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Heavy Equipment, Parts & Attachments", "https://www.ebay.com/b/Heavy-Equipment-Parts-Attachments/257887/bn_114721174?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Hydraulics, Pneumatics, Pumps & Plumbing", "https://www.ebay.com/b/Hydraulics-Pneumatics-Pumps-Plumbing/183978/bn_78213366?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Industrial Automation & Motion Controls", "https://www.ebay.com/b/Industrial-Automation-Motion-Controls/42892/bn_2309506?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Light Industrial Equipment & Tools", "https://www.ebay.com/b/Light-Industrial-Equipment-Tools/61573/bn_1521576?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Material Handling", "https://www.ebay.com/b/Material-Handling/26221/bn_2312179?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Modular & Prefabricated Buildings", "https://www.ebay.com/b/Modular-Prefabricated-Buildings/55805/bn_2310190?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Office Equipment & Supplies", "https://www.ebay.com/b/Office-Equipment-Supplies/25298/bn_1856567?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Business & Industrial Equipment", "https://www.ebay.com/b/Other-Business-Industrial-Equipment/26261/bn_1865499?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Printing & Graphic Arts", "https://www.ebay.com/b/Printing-Graphic-Arts/26238/bn_1865538?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Restaurant & Food Service", "https://www.ebay.com/b/Restaurant-Food-Service/11874/bn_1865467?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Retail & Services", "https://www.ebay.com/b/Retail-Services/11890/bn_1860333?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Test, Measurement & Inspection Equipment", "https://www.ebay.com/b/Test-Measurement-Inspection-Equipment/181939/bn_16566063?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Websites & Businesses for Sale", "https://www.ebay.com/b/Websites-Businesses-for-Sale/11759/bn_1862440?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "jewelry", icon: "💍", items: [
+      ["Jewelry & Watches", "https://www.ebay.com/b/Jewelry-Watches/281/bn_1865273?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Body Jewelry", "https://www.ebay.com/b/Body-Jewelry/261986/bn_2408525?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Children's Jewelry", "https://www.ebay.com/b/Childrens-Jewelry/84605/bn_7208208?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Engagement & Wedding Jewelry", "https://www.ebay.com/b/Engagement-Wedding-Jewelry/91427/bn_1309172?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Ethnic, Regional & Tribal Jewelry", "https://www.ebay.com/b/Ethnic-Regional-Tribal-Jewelry/262025/bn_16564211?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Fashion Jewelry", "https://www.ebay.com/b/Fashion-Jewelry/10968/bn_2408529?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Fine Jewelry", "https://www.ebay.com/b/Fine-Jewelry/4196/bn_2408477?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Handcrafted & Artisan Jewelry", "https://www.ebay.com/b/Handcrafted-Artisan-Jewelry/110633/bn_7208227?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Jewelry Care, Design & Repair", "https://www.ebay.com/b/Jewelry-Care-Design-Repair/164352/bn_7208233?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Jewelry Mixed Lots", "https://www.ebay.com/b/Jewelry-Mixed-Lots/262022/bn_7208265?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Loose Beads", "https://www.ebay.com/b/Loose-Beads/261997/bn_55103247?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Loose Diamonds & Gemstones", "https://www.ebay.com/b/Loose-Diamonds-Gemstones/491/bn_1519324?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Men's Jewelry", "https://www.ebay.com/b/Mens-Jewelry/10290/bn_1639112?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Jewelry", "https://www.ebay.com/b/Other-Jewelry/262023/bn_1865415?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Vintage & Antique Jewelry", "https://www.ebay.com/b/Vintage-Antique-Jewelry/262024/bn_16565712?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Watches, Parts & Accessories", "https://www.ebay.com/b/Watches-Parts-Accessories/260324/bn_2408535?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "baby", icon: "🍼", items: [
+      ["Baby Essentials", "https://www.ebay.com/b/Baby-Essentials/2984/bn_1854104?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Clothing, Shoes & Accessories", "https://www.ebay.com/b/Baby-Clothing-Shoes-Accessories/260018/bn_7116420432?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Gear", "https://www.ebay.com/b/Baby-Gear/100223/bn_1853362?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Safety & Health Products", "https://www.ebay.com/b/Baby-Safety-Health-Products/20433/bn_1865603?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Bathing & Grooming Products", "https://www.ebay.com/b/Baby-Bathing-Grooming-Products/20394/bn_1848518?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Car Safety Seats", "https://www.ebay.com/b/Baby-Car-Safety-Seats/66692/bn_1865554?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Carriers, Slings & Backpacks", "https://www.ebay.com/b/Baby-Carriers-Slings-Backpacks/100982/bn_2309335?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Children's Jewelry", "https://www.ebay.com/b/Childrens-Jewelry/84605/bn_7208208?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Diapering Products", "https://www.ebay.com/b/Baby-Diapering-Products/45455/bn_1865578?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Feeding Supplies", "https://www.ebay.com/b/Baby-Feeding-Supplies/20400/bn_1865094?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Keepsakes & Announcements", "https://www.ebay.com/b/Baby-Keepsakes-Announcements/117388/bn_1852467?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Nursery Bedding", "https://www.ebay.com/b/Nursery-Bedding/20416/bn_1853279?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Nursery Décor", "https://www.ebay.com/b/Nursery-Decor/66697/bn_1865340?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Nursery Furniture", "https://www.ebay.com/b/Nursery-Furniture/20422/bn_1865331?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Baby Products", "https://www.ebay.com/b/Other-Baby-Products/1261/bn_1849161?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Potty Training Supplies", "https://www.ebay.com/b/Potty-Training-Supplies/37631/bn_1853282?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Strollers & Accessories", "https://www.ebay.com/b/Strollers-Accessories/66698/bn_7203747?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Toys", "https://www.ebay.com/b/Baby-Toys/19068/bn_1865476?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Baby Wholesale Lots", "https://www.ebay.com/b/Baby-Wholesale-Lots/48757/bn_1865223?rt=nc&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "pets", icon: "🐾", items: [
+      ["Pet Supplies", "https://www.ebay.com/b/Pet-Supplies/1281/bn_1853597?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Backyard Poultry Supplies", "https://www.ebay.com/b/Backyard-Poultry-Supplies/177801/bn_1865068?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Bird Supplies", "https://www.ebay.com/b/Bird-Supplies/20734/bn_1865523?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Pet Cameras", "https://www.ebay.com/b/Pet-Cameras/259318/bn_7115886305?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Cat Supplies", "https://www.ebay.com/b/Cat-Supplies/20737/bn_1865062?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Dog Supplies", "https://www.ebay.com/b/Dog-Supplies/20742/bn_1855885?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Fish & Aquariums", "https://www.ebay.com/b/Fish-Aquariums/20754/bn_827534?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Pet Supplies", "https://www.ebay.com/b/Other-Pet-Supplies/301/bn_1865314?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Pet Memorials & Urns", "https://www.ebay.com/b/Pet-Memorials-Urns/116391/bn_1852984?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Reptile Supplies", "https://www.ebay.com/b/Reptile-Supplies/1285/bn_1849255?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Small Animal Supplies", "https://www.ebay.com/b/Small-Animal-Supplies/259320/bn_1856987?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Pet Trackers", "https://www.ebay.com/b/Pet-Trackers/259319/bn_7115875776?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Pet Supplies Wholesale Lots", "https://www.ebay.com/b/Pet-Supplies-Wholesale-Lots/48760/bn_1859757?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "tickets", icon: "🎫", items: [
+      ["Tickets & Travel", "https://www.ebay.com/b/Tickets-Travel/bn_7000259668?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Tickets & Experiences", "https://www.ebay.com/b/Tickets-Experiences/1305/bn_1861080?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Travel", "https://www.ebay.com/b/Travel/3252/bn_1848525?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "everything", icon: "📦", items: [
+      ["Everything Else", "https://www.ebay.com/b/Everything-Else/99/bn_1864388?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Infant Car Seat Head Supports", "https://www.ebay.com/b/Infant-Car-Seat-Head-Supports/263529/bn_2313993?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Education & Career Development Essentials", "https://www.ebay.com/b/Education-Career-Development-Essentials/3143/bn_1865308?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Every Other Thing", "https://www.ebay.com/b/Every-Other-Thing/88433/bn_1865278?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Funeral & Cemetery Items", "https://www.ebay.com/b/Funeral-Cemetery-Items/88739/bn_1865398?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Genealogy Items", "https://www.ebay.com/b/Genealogy-Items/20925/bn_1865583?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Information Products", "https://www.ebay.com/b/Information-Products/102480/bn_1850510?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Metaphysical Items", "https://www.ebay.com/b/Metaphysical-Items/19266/bn_1864381?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Personal Development Products", "https://www.ebay.com/b/Personal-Development-Products/102329/bn_1853618?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Personal Security Essentials", "https://www.ebay.com/b/Personal-Security-Essentials/102535/bn_1849457?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Religious Products & Supplies", "https://www.ebay.com/b/Religious-Products-Supplies/102545/bn_1853679?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Reward Points & Incentive Programs", "https://www.ebay.com/b/Reward-Points-Incentive-Programs/102553/bn_1849428?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Weird Stuff", "https://www.ebay.com/b/Weird-Stuff/1466/bn_1865282?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["eBay Special Offers", "https://www.ebay.com/b/eBay-Special-Offers/177600/bn_16562632?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["eBay User Tools", "https://www.ebay.com/b/eBay-User-Tools/20924/bn_1865072?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "realestate", icon: "🏘️", items: [
+      ["Real Estate", "https://www.ebay.com/b/Real-Estate/10542/bn_1862392?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Commercial Real Estate", "https://www.ebay.com/b/Commercial-Real-Estate/15825/bn_1853944?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Land Real Estate", "https://www.ebay.com/b/Land-Real-Estate/15841/bn_1851696?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Manufactured Homes", "https://www.ebay.com/b/Manufactured-Homes/94825/bn_7208245?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Real Estate", "https://www.ebay.com/b/Other-Real-Estate/1607/bn_2711025?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Residential Real Estate", "https://www.ebay.com/b/Residential-Real-Estate/12605/bn_1859198?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Timeshares for Sale", "https://www.ebay.com/b/Timeshares-for-Sale/15897/bn_1858924?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "giftcards", icon: "🎁", items: [
+      ["Gift Cards", "https://www.ebay.com/b/Gift-Cards/172009/bn_1865089?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Gift Certificates", "https://www.ebay.com/b/Gift-Certificates/31411/bn_1865034?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Digital Gifts & Coupons", "https://www.ebay.com/b/Digital-Gifts-Coupons/176950/bn_1852590?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "services", icon: "🛠️", items: [
+      ["Specialty Services", "https://www.ebay.com/b/Specialty-Services/316/bn_1865524?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Artistic Services", "https://www.ebay.com/b/Artistic-Services/47126/bn_1848693?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Custom Clothing & Jewelry Services", "https://www.ebay.com/b/Custom-Clothing-Jewelry-Services/50343/bn_1865586?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Graphic & Logo Design Services", "https://www.ebay.com/b/Graphic-Logo-Design-Services/47131/bn_1862258?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Home Improvement Services", "https://www.ebay.com/b/Home-Improvement-Services/170048/bn_1865371?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Item Based Services", "https://www.ebay.com/b/Item-Based-Services/175814/bn_1865472?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Media Editing & Duplication Services", "https://www.ebay.com/b/Media-Editing-Duplication-Services/50355/bn_1865556?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Other Specialty Services", "https://www.ebay.com/b/Other-Specialty-Services/317/bn_1848940?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Printing & Personalization Services", "https://www.ebay.com/b/Printing-Personalization-Services/20943/bn_1849551?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Restoration & Repair Services", "https://www.ebay.com/b/Restoration-Repair-Services/47119/bn_1865584?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["Web & Computer Services", "https://www.ebay.com/b/Web-Computer-Services/47104/bn_1865029?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"],
+      ["eBay Auction Services", "https://www.ebay.com/b/eBay-Auction-Services/50349/bn_1854063?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "live", icon: "🔴", items: [
+      ["eBay Live", "https://www.ebay.com/ebaylive?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "deals", icon: "🔥", items: [
+      ["Daily Deals", "https://www.ebay.com/globaldeals?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]},
+    { key: "main", icon: "🏠", items: [
+      ["Main Page", "https://www.ebay.com/?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338947446&customid=&toolid=10001&mkevt=1"]
+    ]}
+  ];
+
+  var LANGS = [
+    { code: "en", label: "English", flag: "🇬🇧" }, { code: "tr", label: "Türkçe", flag: "🇹🇷" },
+    { code: "es", label: "Español", flag: "🇪🇸" }, { code: "de", label: "Deutsch", flag: "🇩🇪" },
+    { code: "fr", label: "Français", flag: "🇫🇷" }, { code: "it", label: "Italiano", flag: "🇮🇹" },
+    { code: "pt", label: "Português", flag: "🇵🇹" }, { code: "ja", label: "日本語", flag: "🇯🇵" },
+    { code: "ko", label: "한국어", flag: "🇰🇷" }, { code: "zh", label: "中文", flag: "🇨🇳" }
+  ];
+
+  var GRP = {
+    en: { motors:"Motors", electronics:"Electronics", collectibles:"Collectibles & Art", home:"Home & Garden", clothing:"Clothing, Shoes & Accessories", toys:"Toys & Hobbies", sports:"Sporting Goods", books:"Books, Movies & Music", health:"Health & Beauty", business:"Business & Industrial", jewelry:"Jewelry & Watches", baby:"Baby Essentials", pets:"Pet Supplies", tickets:"Tickets & Travel", everything:"Everything Else", realestate:"Real Estate", giftcards:"Gift Cards", services:"Specialty Services", live:"eBay Live", deals:"Daily Deals", main:"Main Page" },
+    tr: { motors:"Motor", electronics:"Elektronik", collectibles:"Koleksiyon ve Sanat", home:"Ev ve Bahçe", clothing:"Giyim, Ayakkabı ve Aksesuar", toys:"Oyuncak ve Hobi", sports:"Spor Malzemeleri", books:"Kitap, Film ve Müzik", health:"Sağlık ve Güzellik", business:"İş ve Sanayi", jewelry:"Takı ve Saat", baby:"Bebek Temel İhtiyaçları", pets:"Evcil Hayvan Ürünleri", tickets:"Bilet ve Seyahat", everything:"Diğer Her Şey", realestate:"Gayrimenkul", giftcards:"Hediye Kartları", services:"Özel Hizmetler", live:"Canlı Yayın", deals:"Günlük Fırsatlar", main:"Ana Sayfa" },
+    es: { motors:"Motor", electronics:"Electrónica", collectibles:"Coleccionables y Arte", home:"Hogar y Jardín", clothing:"Ropa, Zapatos y Accesorios", toys:"Juguetes y Aficiones", sports:"Artículos Deportivos", books:"Libros, Películas y Música", health:"Salud y Belleza", business:"Empresas e Industrial", jewelry:"Joyas y Relojes", baby:"Artículos para Bebés", pets:"Artículos para Mascotas", tickets:"Entradas y Viajes", everything:"Todo lo Demás", realestate:"Bienes Raíces", giftcards:"Tarjetas de Regalo", services:"Servicios Especializados", live:"Transmisiones en Vivo", deals:"Ofertas Diarias", main:"Página Principal" },
+    de: { motors:"Motor", electronics:"Elektronik", collectibles:"Sammlerobjekte & Kunst", home:"Haus & Garten", clothing:"Kleidung, Schuhe & Accessoires", toys:"Spielzeug & Hobbys", sports:"Sportartikel", books:"Bücher, Filme & Musik", health:"Gesundheit & Schönheit", business:"Geschäft & Industrie", jewelry:"Schmuck & Uhren", baby:"Baby-Bedarf", pets:"Haustierversorgung", tickets:"Tickets & Reisen", everything:"Sonstiges", realestate:"Immobilien", giftcards:"Geschenkkarten", services:"Spezialdienste", live:"Live-Übertragungen", deals:"Tagesangebote", main:"Hauptseite" },
+    fr: { motors:"Moteur", electronics:"Électronique", collectibles:"Collection & Art", home:"Maison & Jardin", clothing:"Vêtements, Chaussures & Accessoires", toys:"Jouets & Loisirs", sports:"Articles de Sport", books:"Livres, Films & Musique", health:"Santé & Beauté", business:"Entreprises & Industriel", jewelry:"Bijoux & Montres", baby:"Articles pour Bébé", pets:"Fournitures pour Animaux", tickets:"Billets & Voyages", everything:"Tout le Reste", realestate:"Immobilier", giftcards:"Cartes Cadeaux", services:"Services Spécialisés", live:"Diffusions en Direct", deals:"Offres du Jour", main:"Page d'Accueil" },
+    it: { motors:"Motori", electronics:"Elettronica", collectibles:"Collezionismo e Arte", home:"Casa e Giardino", clothing:"Abbigliamento, Scarpe e Accessori", toys:"Giocattoli e Hobbistica", sports:"Articoli Sportivi", books:"Libri, Film e Musica", health:"Salute e Bellezza", business:"Aziende e Industria", jewelry:"Gioielli e Orologi", baby:"Articoli per Neonati", pets:"Articoli per Animali", tickets:"Biglietti e Viaggi", everything:"Tutto il Resto", realestate:"Immobiliare", giftcards:"Buoni Regalo", services:"Servizi Specializzati", live:"Trasmissioni Live", deals:"Offerte del Giorno", main:"Pagina Principale" },
+    pt: { motors:"Motores", electronics:"Eletrônicos", collectibles:"Colecionáveis e Arte", home:"Casa e Jardim", clothing:"Roupas, Sapatos e Acessórios", toys:"Brinquedos e Hobbies", sports:"Artigos Esportivos", books:"Livros, Filmes e Música", health:"Saúde e Beleza", business:"Negócios e Indústria", jewelry:"Joias e Relógios", baby:"Itens para Bebês", pets:"Artigos para Animais", tickets:"Ingressos e Viagens", everything:"Tudo Mais", realestate:"Imóveis", giftcards:"Cartões Presente", services:"Serviços Especializados", live:"Transmissões ao Vivo", deals:"Ofertas Diárias", main:"Página Principal" },
+    ja: { motors:"モーター", electronics:"エレクトロニクス", collectibles:"コレクション・アート", home:"ホーム・ガーデン", clothing:"服・靴・アクセサリー", toys:"おもちゃ・ホビー", sports:"スポーツ用品", books:"本・映画・音楽", health:"健康・美容", business:"ビジネス・産業", jewelry:"ジュエリー・腕時計", baby:"ベビー用品", pets:"ペット用品", tickets:"チケット・旅行", everything:"その他すべて", realestate:"不動産", giftcards:"ギフトカード", services:"専門サービス", live:"ライブ配信", deals:"デイリーディール", main:"メインページ" },
+    ko: { motors:"모터", electronics:"전자제품", collectibles:"수집품 및 예술", home:"홈 및 가든", clothing:"의류, 신발 및 액세서리", toys:"장난감 및 취미", sports:"스포츠 용품", books:"도서, 영화 및 음악", health:"건강 및 미용", business:"비즈니스 및 산업", jewelry:"보석 및 시계", baby:"유아 필수품", pets:"애완동물 용품", tickets:"티켓 및 여행", everything:"기타 모든 것", realestate:"부동산", giftcards:"기프트 카드", services:"전문 서비스", live:"라이브 방송", deals:"일일 특가", main:"메인 페이지" },
+    zh: { motors:"汽车", electronics:"电子产品", collectibles:"收藏品与艺术", home:"家居与园艺", clothing:"服装、鞋履与配饰", toys:"玩具与爱好", sports:"运动用品", books:"书籍、电影与音乐", health:"健康与美容", business:"商业与工业", jewelry:"珠宝与手表", baby:"婴儿必需品", pets:"宠物用品", tickets:"门票与旅行", everything:"其他所有物品", realestate:"房地产", giftcards:"礼品卡", services:"专业服务", live:"直播", deals:"每日特惠", main:"主页" }
+  };
+
+  var I18N = {
+    en: { heroBadge:"Global Marketplace", heroTitle1:"Discover the Best,", heroTitle2:"Shop Smarter", heroSub:"Explore curated departments and exclusive deals — all through our affiliate links in one seamless place.", featured:"Featured", allCategories:"All Departments", expandAll:"Expand All", collapseAll:"Collapse", items:"links", navHome:"Home", navPromo:"Promo", navInfo:"Info", promoTitle:"Promo Codes", promoSub:"Exclusive promo codes for Affiliate Marketing. Check back soon!", promoActive:"Active Promo Codes", promoEmptyTitle:"Coming Soon", promoEmptyText:"Promo codes will be shared soon. Stay tuned!", infoPageTitle:"About & Info", infoPageSub:"Learn more about the app and get in touch.", infoSectionTitle:"App Purpose", infoText:"This app gives you fast access to the best shopping deals through affiliate links. Our goal is to simplify discovery and bring the top offers together in one place.", infoShareText:"Share campaigns with your friends and unlock savings together! The more people you share with, the more deals everyone can benefit from.", rateTitle:"Rate the App", rateSub:"If you like our app, give us 5 stars on Google Play!", rateBtn:"Rate on Google Play", contactTitle:"Contact", copy:"Copy", importantTitle:"Important", importantBold:"Keep the app always up to date.", importantText:"Deals and links are regularly updated. Make sure you are using the latest version.", legalTitle:"Legal", privacy:"Privacy Policy", terms:"Terms & Conditions", settingsTitle:"Settings", appearance:"Appearance", darkMode:"Dark Mode", language:"Language", appBehavior:"App Behavior", openInMedia:"Open in Media", openInApp:"Open in App", copied:"Copied!", shareCopied:"Link copied! You can share it with your friends.", explore:"Explore" },
+    tr: { heroBadge:"Küresel Pazar Yeri", heroTitle1:"En İyisini Keşfet,", heroTitle2:"Daha Akıllı Alışveriş Yap", heroSub:"Özenle seçilmiş departmanları ve özel fırsatları keşfedin — hepsi tek bir yerde, affiliate linklerimizle.", featured:"Öne Çıkanlar", allCategories:"Tüm Departmanlar", expandAll:"Tümünü Aç", collapseAll:"Topla", items:"link", navHome:"Ana Sayfa", navPromo:"Promosyon", navInfo:"Bilgi", promoTitle:"Promosyon Kodları", promoSub:"Affiliate Marketing için özel promosyon kodları. Yakında tekrar kontrol edin!", promoActive:"Aktif Promosyon Kodları", promoEmptyTitle:"Yakında", promoEmptyText:"Promosyon kodları yakında paylaşılacaktır. Takipte kalın!", infoPageTitle:"Hakkında & Bilgi", infoPageSub:"Uygulama hakkında daha fazla bilgi edinin ve bizimle iletişime geçin.", infoSectionTitle:"Uygulama Amacı", infoText:"Bu uygulama, en iyi alışveriş fırsatlarına affiliate linkler aracılığıyla hızlı erişim sağlar. Amacımız keşfi basitleştirmek ve en iyi teklifleri tek bir yerde toplamaktır.", infoShareText:"Kampanyaları arkadaşlarınızla paylaşın ve birlikte tasarruf edin! Ne kadar çok kişiyle paylaşırsanız, o kadar çok kişi fırsatlardan yararlanır.", rateTitle:"Uygulamaya Oy Ver", rateSub:"Uygulamamızı beğendiyseniz Google Play'de 5 yıldız verin!", rateBtn:"Google Play'de Oyla", contactTitle:"İletişim", copy:"Kopyala", importantTitle:"Önemli", importantBold:"Uygulamayı sürekli güncel tutunuz.", importantText:"Fırsatlar ve linkler düzenli olarak güncellenmektedir. En son sürümü kullandığınızdan emin olun.", legalTitle:"Yasal", privacy:"Gizlilik Politikası", terms:"Kullanım Şartları", settingsTitle:"Ayarlar", appearance:"Görünüm", darkMode:"Karanlık Mod", language:"Dil", appBehavior:"Uygulama Davranışı", openInMedia:"Medya Oynatıcıda Aç", openInApp:"Uygulamada Aç", copied:"Kopyalandı!", shareCopied:"Link kopyalandı! Arkadaşlarınızla paylaşabilirsiniz.", explore:"Keşfet" },
+    es: { heroBadge:"Mercado Global", heroTitle1:"Descubre lo Mejor,", heroTitle2:"Compra con Inteligencia", heroSub:"Explora departamentos curados y ofertas exclusivas, todo a través de nuestros enlaces de afiliado.", featured:"Destacados", allCategories:"Todos los Departamentos", expandAll:"Expandir Todo", collapseAll:"Colapsar", items:"enlaces", navHome:"Inicio", navPromo:"Promo", navInfo:"Info", promoTitle:"Códigos Promocionales", promoSub:"Códigos promo exclusivos para Affiliate Marketing. ¡Vuelve pronto!", promoActive:"Códigos Promo Activos", promoEmptyTitle:"Próximamente", promoEmptyText:"Los códigos promocionales se compartirán pronto. ¡Mantente atento!", infoPageTitle:"Acerca & Info", infoPageSub:"Conoce más sobre la app y ponte en contacto.", infoSectionTitle:"Propósito de la App", infoText:"Esta app te da acceso rápido a las mejores ofertas de compra mediante enlaces de afiliado. Nuestro objetivo es simplificar el descubrimiento y reunir las mejores ofertas en un solo lugar.", infoShareText:"¡Comparte las campañas con tus amigos y ahorren juntos!", rateTitle:"Valora la App", rateSub:"Si te gusta nuestra app, ¡danos 5 estrellas en Google Play!", rateBtn:"Valorar en Google Play", contactTitle:"Contacto", copy:"Copiar", importantTitle:"Importante", importantBold:"Mantén la app siempre actualizada.", importantText:"Las ofertas y enlaces se actualizan regularmente.", legalTitle:"Legal", privacy:"Política de Privacidad", terms:"Términos y Condiciones", settingsTitle:"Ajustes", appearance:"Apariencia", darkMode:"Modo Oscuro", language:"Idioma", appBehavior:"Comportamiento de la App", openInMedia:"Abrir en Media", openInApp:"Abrir en App", copied:"¡Copiado!", shareCopied:"¡Enlace copiado! Puedes compartirlo con tus amigos.", explore:"Explorar" },
+    de: { heroBadge:"Globaler Marktplatz", heroTitle1:"Entdecke das Beste,", heroTitle2:"Schlau Einkaufen", heroSub:"Entdecke kuratierte Abteilungen und exklusive Angebote über unsere Affiliate-Links.", featured:"Empfohlen", allCategories:"Alle Abteilungen", expandAll:"Alle öffnen", collapseAll:"Schließen", items:"Links", navHome:"Start", navPromo:"Promo", navInfo:"Info", promoTitle:"Promo-Codes", promoSub:"Exklusive Promo-Codes für Affiliate Marketing. Schau bald wieder vorbei!", promoActive:"Aktive Promo-Codes", promoEmptyTitle:"Demnächst", promoEmptyText:"Promo-Codes werden bald geteilt. Bleib dran!", infoPageTitle:"Über & Info", infoPageSub:"Erfahre mehr über die App und kontaktiere uns.", infoSectionTitle:"Zweck der App", infoText:"Diese App bietet schnellen Zugriff auf die besten Shopping-Angebote über Affiliate-Links. Unser Ziel ist es, die Entdeckung zu vereinfachen und die besten Angebote an einem Ort zu bündeln.", infoShareText:"Teile Kampagnen mit deinen Freunden und spart gemeinsam!", rateTitle:"App Bewerten", rateSub:"Wenn dir unsere App gefällt, gib uns 5 Sterne auf Google Play!", rateBtn:"Auf Google Play Bewerten", contactTitle:"Kontakt", copy:"Kopieren", importantTitle:"Wichtig", importantBold:"Halte die App immer aktuell.", importantText:"Angebote und Links werden regelmäßig aktualisiert.", legalTitle:"Rechtliches", privacy:"Datenschutzrichtlinie", terms:"AGB", settingsTitle:"Einstellungen", appearance:"Erscheinungsbild", darkMode:"Dunkelmodus", language:"Sprache", appBehavior:"App-Verhalten", openInMedia:"In Media öffnen", openInApp:"In App öffnen", copied:"Kopiert!", shareCopied:"Link kopiert! Du kannst ihn mit deinen Freunden teilen.", explore:"Entdecken" },
+    fr: { heroBadge:"Marché Mondial", heroTitle1:"Découvrez le Meilleur,", heroTitle2:"Achetez Malin", heroSub:"Explorez des rayons sélectionnés et des offres exclusives via nos liens d'affiliation.", featured:"En Vedette", allCategories:"Tous les Rayons", expandAll:"Tout Déplier", collapseAll:"Replier", items:"liens", navHome:"Accueil", navPromo:"Promo", navInfo:"Info", promoTitle:"Codes Promotionnels", promoSub:"Codes promo exclusifs pour Affiliate Marketing. Revenez bientôt !", promoActive:"Codes Promo Actifs", promoEmptyTitle:"Bientôt", promoEmptyText:"Les codes promo seront partagés bientôt. Restez à l'écoute !", infoPageTitle:"À Propos & Info", infoPageSub:"En savoir plus sur l'app et nous contacter.", infoSectionTitle:"Objectif de l'App", infoText:"Cette application vous donne un accès rapide aux meilleures offres shopping via des liens d'affiliation. Notre objectif est de simplifier la découverte et de regrouper les meilleures offres en un seul endroit.", infoShareText:"Partagez les campagnes avec vos amis et économisez ensemble !", rateTitle:"Noter l'App", rateSub:"Si vous aimez notre app, donnez-nous 5 étoiles sur Google Play !", rateBtn:"Noter sur Google Play", contactTitle:"Contact", copy:"Copier", importantTitle:"Important", importantBold:"Gardez l'app toujours à jour.", importantText:"Les offres et les liens sont régulièrement mis à jour.", legalTitle:"Mentions Légales", privacy:"Politique de Confidentialité", terms:"Conditions d'Utilisation", settingsTitle:"Paramètres", appearance:"Apparence", darkMode:"Mode Sombre", language:"Langue", appBehavior:"Comportement de l'App", openInMedia:"Ouvrir dans Média", openInApp:"Ouvrir dans l'App", copied:"Copié !", shareCopied:"Lien copié ! Vous pouvez le partager avec vos amis.", explore:"Explorer" },
+    it: { heroBadge:"Marketplace Globale", heroTitle1:"Scopri il Meglio,", heroTitle2:"Acquista con Intelligenza", heroSub:"Esplora reparti selezionati e offerte esclusive tramite i nostri link di affiliazione.", featured:"In Evidenza", allCategories:"Tutti i Reparti", expandAll:"Espandi Tutto", collapseAll:"Comprimi", items:"link", navHome:"Home", navPromo:"Promo", navInfo:"Info", promoTitle:"Codici Promozionali", promoSub:"Codici promo esclusivi per Affiliate Marketing. Torna presto!", promoActive:"Codici Promo Attivi", promoEmptyTitle:"Presto", promoEmptyText:"I codici promo saranno condivisi presto. Resta sintonizzato!", infoPageTitle:"Informazioni & Info", infoPageSub:"Scopri di più sull'app e contattaci.", infoSectionTitle:"Scopo dell'App", infoText:"Questa app offre un accesso rapido alle migliori offerte di acquisto tramite link di affiliazione. Il nostro obiettivo è semplificare la scoperta e riunire le migliori offerte in un unico posto.", infoShareText:"Condividi le campagne con i tuoi amici e risparmiate insieme!", rateTitle:"Valuta l'App", rateSub:"Se ti piace la nostra app, dacci 5 stelle su Google Play!", rateBtn:"Valuta su Google Play", contactTitle:"Contatti", copy:"Copia", importantTitle:"Importante", importantBold:"Mantieni l'app sempre aggiornata.", importantText:"Le offerte e i link vengono aggiornati regolarmente.", legalTitle:"Legale", privacy:"Informativa sulla Privacy", terms:"Termini e Condizioni", settingsTitle:"Impostazioni", appearance:"Aspetto", darkMode:"Modalità Scura", language:"Lingua", appBehavior:"Comportamento App", openInMedia:"Apri in Media", openInApp:"Apri in App", copied:"Copiato!", shareCopied:"Link copiato! Puoi condividerlo con i tuoi amici.", explore:"Esplora" },
+    pt: { heroBadge:"Marketplace Global", heroTitle1:"Descubra o Melhor,", heroTitle2:"Compre com Inteligência", heroSub:"Explore departamentos selecionados e ofertas exclusivas através dos nossos links de afiliado.", featured:"Destaques", allCategories:"Todos os Departamentos", expandAll:"Expandir Tudo", collapseAll:"Recolher", items:"links", navHome:"Início", navPromo:"Promo", navInfo:"Info", promoTitle:"Códigos Promocionais", promoSub:"Códigos promocionais exclusivos para Affiliate Marketing. Volte em breve!", promoActive:"Códigos Promo Ativos", promoEmptyTitle:"Em Breve", promoEmptyText:"Os códigos promocionais serão compartilhados em breve. Fique ligado!", infoPageTitle:"Sobre & Info", infoPageSub:"Saiba mais sobre o app e entre em contato.", infoSectionTitle:"Objetivo do App", infoText:"Este app dá acesso rápido às melhores ofertas de compras por meio de links de afiliado. Nosso objetivo é simplificar a descoberta e reunir as melhores ofertas em um só lugar.", infoShareText:"Compartilhe as campanhas com seus amigos e economizem juntos!", rateTitle:"Avalie o App", rateSub:"Se você gosta do nosso app, nos dê 5 estrelas no Google Play!", rateBtn:"Avaliar no Google Play", contactTitle:"Contato", copy:"Copiar", importantTitle:"Importante", importantBold:"Mantenha o app sempre atualizado.", importantText:"Ofertas e links são atualizados regularmente.", legalTitle:"Legal", privacy:"Política de Privacidade", terms:"Termos e Condições", settingsTitle:"Configurações", appearance:"Aparência", darkMode:"Modo Escuro", language:"Idioma", appBehavior:"Comportamento do App", openInMedia:"Abrir em Mídia", openInApp:"Abrir no App", copied:"Copiado!", shareCopied:"Link copiado! Você pode compartilhá-lo com seus amigos.", explore:"Explorar" },
+    ja: { heroBadge:"グローバルマーケットプレイス", heroTitle1:"最高を発見し、", heroTitle2:"賢く購入", heroSub:"厳選された部門と独占的なセールを、アフィリエイトリンクでシームレスに探索。", featured:"注目", allCategories:"すべての部門", expandAll:"すべて展開", collapseAll:"折りたたむ", items:"リンク", navHome:"ホーム", navPromo:"プロモ", navInfo:"情報", promoTitle:"プロモコード", promoSub:"Affiliate Marketing限定プロモコード。近日公開！", promoActive:"有効なプロモコード", promoEmptyTitle:"近日公開", promoEmptyText:"プロモコードは近日共有されます。お楽しみに！", infoPageTitle:"アプリについて", infoPageSub:"アプリについて詳しく知り、お問い合わせください。", infoSectionTitle:"アプリの目的", infoText:"このアプリは、アフィリエイトリンクを通じて最高のショッピングセールに素早くアクセスできるようにします。私たちの目標は発見を簡素化し、最高のオファーを一か所に集めることです。", infoShareText:"キャンペーンを友達と共有して、一緒に節約しましょう！", rateTitle:"アプリを評価", rateSub:"アプリが気に入ったら、Google Playで5つ星をお願いします！", rateBtn:"Google Playで評価", contactTitle:"お問い合わせ", copy:"コピー", importantTitle:"重要", importantBold:"アプリを常に最新の状態に保ってください。", importantText:"お得情報とリンクは定期的に更新されます。", legalTitle:"法的情報", privacy:"プライバシーポリシー", terms:"利用規約", settingsTitle:"設定", appearance:"外観", darkMode:"ダークモード", language:"言語", appBehavior:"アプリの動作", openInMedia:"メディアで開く", openInApp:"アプリで開く", copied:"コピーしました！", shareCopied:"リンクをコピーしました！友達と共有できます。", explore:"探索" },
+    ko: { heroBadge:"글로벌 마켓플레이스", heroTitle1:"최고를 발견하고,", heroTitle2:"현명하게 쇼핑하세요", heroSub:"선별된 부서와 독점 딜을 제휴 링크를 통해 원활하게 탐색하세요.", featured:"추천", allCategories:"모든 부서", expandAll:"모두 펼치기", collapseAll:"접기", items:"링크", navHome:"홈", navPromo:"프로모", navInfo:"정보", promoTitle:"프로모 코드", promoSub:"Affiliate Marketing 독점 프로모 코드. 곧 다시 확인하세요!", promoActive:"활성 프로모 코드", promoEmptyTitle:"곧 공개", promoEmptyText:"프로모 코드가 곧 공유됩니다. 기대해 주세요!", infoPageTitle:"정보 & 안내", infoPageSub:"앱에 대해 자세히 알아보고 문의하세요.", infoSectionTitle:"앱 목적", infoText:"이 앱은 제휴 링크를 통해 최고의 쇼핑 딜에 빠르게 액세스할 수 있도록 합니다. 우리의 목표는 탐색을 단순화하고 최고의 혜택을 한 곳에 모으는 것입니다.", infoShareText:"친구와 캠페인을 공유하고 함께 절약하세요!", rateTitle:"앱 평가하기", rateSub:"앱이 마음에 드시면 Google Play에서 별 5개를 주세요!", rateBtn:"Google Play에서 평가", contactTitle:"연락처", copy:"복사", importantTitle:"중요", importantBold:"앱을 항상 최신 상태로 유지하세요.", importantText:"할인 및 링크는 정기적으로 업데이트됩니다.", legalTitle:"법적 고지", privacy:"개인정보 처리방침", terms:"이용약관", settingsTitle:"설정", appearance:"화면", darkMode:"다크 모드", language:"언어", appBehavior:"앱 동작", openInMedia:"미디어에서 열기", openInApp:"앱에서 열기", copied:"복사됨!", shareCopied:"링크가 복사되었습니다! 친구들과 공유할 수 있습니다.", explore:"탐색" },
+    zh: { heroBadge:"全球市场", heroTitle1:"发现最佳，", heroTitle2:"更聪明地购物", heroSub:"通过我们的联盟链接，无缝探索精选部门和独家优惠。", featured:"精选", allCategories:"所有部门", expandAll:"全部展开", collapseAll:"收起", items:"个链接", navHome:"首页", navPromo:"优惠", navInfo:"信息", promoTitle:"优惠码", promoSub:"Affiliate Marketing专属优惠码。敬请期待！", promoActive:"有效优惠码", promoEmptyTitle:"即将推出", promoEmptyText:"优惠码即将分享。敬请关注！", infoPageTitle:"关于 & 信息", infoPageSub:"了解更多关于应用的信息并联系我们。", infoSectionTitle:"应用目的", infoText:"此应用通过联盟链接让您快速访问最佳购物优惠。我们的目标是简化发现，并将最佳优惠集中在一个地方。", infoShareText:"与朋友分享活动，一起节省！", rateTitle:"为应用评分", rateSub:"如果您喜欢我们的应用，请在 Google Play 上给我们 5 星！", rateBtn:"在 Google Play 上评分", contactTitle:"联系", copy:"复制", importantTitle:"重要", importantBold:"请始终保持应用为最新版本。", importantText:"优惠和链接会定期更新。", legalTitle:"法律", privacy:"隐私政策", terms:"条款和条件", settingsTitle:"设置", appearance:"外观", darkMode:"深色模式", language:"语言", appBehavior:"应用行为", openInMedia:"在媒体中打开", openInApp:"在应用中打开", copied:"已复制！", shareCopied:"链接已复制！您可以与朋友分享。", explore:"探索" }
+  };
+
+  var PRIVACY = {
+    en: "<p><strong>Privacy Policy</strong></p><p>Daa Studio built this eBay Affiliate Marketing app as a free app. This SERVICE is provided by Daa Studio at no cost and is intended for use as is.</p><p><strong>Affiliate Disclosure:</strong> This app is an independent eBay Affiliate Marketing application. It contains affiliate links to eBay Inc. and other retailers. When you click these links and make a purchase, we may earn a commission at no extra cost to you. This app is not directly affiliated with, endorsed by, or sponsored by eBay Inc. All product names, logos, and brands are property of their respective owners, including eBay Inc.</p><p>This page informs visitors regarding our policies with the collection, use, and disclosure of Personal Information. If you choose to use our Service, you agree to the collection and use of information in relation to this policy. We will not use or share your information with anyone except as described in this Privacy Policy.</p><h4>Information Collection and Use</h4><p>For a better experience, we may require you to provide certain personally identifiable information. The information we request is retained on your device and is not collected by us in any way.</p><p>The app uses third-party services that may collect information used to identify you: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><h4>Log Data</h4><p>Whenever you use our Service, in case of an error we collect data and information (through third-party products) called Log Data. This may include your IP address, device name, OS version, app configuration, time and date of use, and other statistics.</p><h4>Cookies</h4><p>The app may use third-party code and libraries that use cookies to collect information and improve services. You can accept or refuse these cookies.</p><h4>Service Providers</h4><p>We may employ third-party companies to facilitate our Service, provide it on our behalf, perform related services, or assist in analyzing usage. They have access to Personal Information to perform tasks on our behalf and are obligated not to disclose or use it for other purposes.</p><h4>Security</h4><p>The app maker is not responsible for any liability and damages. All responsibility belongs to the user. We value your trust and strive to use commercially acceptable means to protect your Personal Information, but no method of transmission or storage is 100% secure.</p><h4>Links to Other Sites</h4><p>This Service may contain links to other sites, including eBay Inc. If you click a third-party link, you will be directed to that site. We strongly advise you to review their Privacy Policy.</p><h4>Children's Privacy</h4><p>These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13.</p><h4>Changes to This Privacy Policy</h4><p>We may update our Privacy Policy from time to time. You are advised to review this page periodically. This policy is effective as of 2026.</p><h4>Contact Us</h4><p>If you have questions or suggestions, contact us at daastudio42@gmail.com.</p>",
+    tr: "<p><strong>Gizlilik Politikası</strong></p><p>Daa Studio, bu eBay Affiliate Marketing uygulamasını ücretsiz bir uygulama olarak geliştirmiştir. Bu HİZMET, Daa Studio tarafından ücretsiz olarak sunulmaktadır ve olduğu gibi kullanılması amaçlanmıştır.</p><p><strong>Ortaklık Beyanı:</strong> Bu uygulama bağımsız bir eBay Affiliate Marketing uygulamasıdır. eBay Inc. ve diğer perakendecilere ait ortaklık (affiliate) bağlantıları içerir. Bu bağlantılara tıklayıp alışveriş yaptığınızda, sizin için ek bir maliyet oluşturmadan komisyon kazanabiliriz. Bu uygulama eBay Inc. ile doğrudan bağlantılı, onaylanmış veya sponsorlu değildir. eBay Inc. dahil tüm ürün isimleri, logolar ve markalar ilgili sahiplerinin mülkiyetindedir.</p><p>Bu sayfa, ziyaretçileri Kişisel Bilgilerin toplanması, kullanılması ve ifşa edilmesiyle ilgili politikalarımız hakkında bilgilendirir. Hizmetimizi kullanmayı seçerseniz, bu politikayla ilgili bilgilerin toplanmasına ve kullanılmasına onay vermiş olursunuz.</p><h4>Bilgi Toplama ve Kullanımı</h4><p>Daha iyi bir deneyim için sizden belirli kişisel bilgiler sağlamanızı isteyebiliriz. Talep ettiğimiz bilgiler cihazınızda saklanır ve tarafımızca toplanmaz.</p><p>Uygulama, sizi tanımlamak için bilgi toplayabilecek üçüncü taraf hizmetleri kullanır: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><h4>Günlük Verileri</h4><p>Hizmetimizi kullandığınızda, bir hata durumunda Günlük Verileri toplanır. Bu veriler IP adresinizi, cihaz adınızı, işletim sistemi sürümünü, kullanım tarih ve saatinizi ve diğer istatistikleri içerebilir.</p><h4>Çerezler</h4><p>Uygulama, bilgi toplamak ve hizmetleri geliştirmek için çerez kullanan üçüncü taraf kod ve kitaplıkları kullanabilir. Bu çerezleri kabul edebilir veya reddedebilirsiniz.</p><h4>Hizmet Sağlayıcılar</h4><p>Hizmetimizi kolaylaştırmak için üçüncü taraf şirketler kullanabiliriz. Bu taraflar, kendilerine verilen görevleri yerine getirmek için Kişisel Bilgilerinize erişebilir ve başka amaçla kullanmamakla yükümlüdür.</p><h4>Güvenlik</h4><p>Uygulama yapımcısı hiçbir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir. Kişisel Bilgilerinizi korumak için ticari olarak kabul edilebilir yöntemler kullanmaya çalışıyoruz, ancak hiçbir iletim veya depolama yöntemi %100 güvenli değildir.</p><h4>Diğer Sitelere Bağlantılar</h4><p>Bu Hizmet, eBay Inc. dahil diğer sitelere bağlantılar içerebilir. Üçüncü taraf bir bağlantıya tıklarsanız o siteye yönlendirilirsiniz. Gizlilik Politikalarını incelemenizi öneririz.</p><h4>Çocukların Gizliliği</h4><p>Bu Hizmetler 13 yaşın altındaki hiç kimseye hitap etmez. 13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamıyoruz.</p><h4>Değişiklikler</h4><p>Gizlilik Politikamızı zaman zaman güncelleyebiliriz. Bu sayfayı periyodik olarak incelemeniz önerilir. Bu politika 2026 tarihinden itibaren geçerlidir.</p><h4>Bize Ulaşın</h4><p>Sorularınız için daastudio42@gmail.com adresinden bizimle iletişime geçin.</p>"
+  };
+  var TERMS = {
+    en: "<p><strong>Terms & Conditions</strong></p><p>By downloading or using the app, these terms automatically apply to you. The app maker is not responsible for any liability and damages. All responsibility belongs to the user.</p><p><strong>Affiliate Disclosure:</strong> This app is an independent eBay Affiliate Marketing platform. It displays affiliate links to eBay Inc. and other retailers. Prices, availability and promotions shown on the linked sites may change at any time. This app is not owned, operated or endorsed by eBay Inc. All trademarks, including eBay Inc. trademarks, copyright, database rights and other intellectual property rights belong to their respective owners.</p><p>You may not copy, modify, or extract the source code of the app, or translate it into other languages, or make derivative versions. All intellectual property rights related to the app itself belong to Daa Studio.</p><p>Daa Studio is committed to ensuring the app is useful and efficient. We reserve the right to make changes or charge for services at any time. We will never charge you without clearly explaining what you are paying for.</p><p>The app stores and processes personal data you have provided in order to provide our Service. It's your responsibility to keep your phone and app access secure. We recommend not jailbreaking or rooting your phone.</p><p>The app uses third-party services that declare their own Terms and Conditions: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><p>Certain functions require an active internet connection. Daa Studio cannot take responsibility if the app does not work at full functionality due to lack of Wi-Fi or data allowance.</p><p>Daa Studio accepts no liability for any loss, direct or indirect, you experience as a result of relying wholly on this functionality of the app, including purchases made through links to eBay Inc. or other retailers.</p><p>We may update the app. You promise to always accept updates when offered. We may also stop providing the app and terminate use at any time.</p><h4>Changes to These Terms</h4><p>We may update our Terms from time to time. You are advised to review this page periodically. These terms are effective as of 2026.</p><h4>Contact Us</h4><p>If you have questions, contact us at daastudio42@gmail.com.</p>",
+    tr: "<p><strong>Kullanım Şartları</strong></p><p>Uygulamayı indirerek veya kullanarak, bu şartlar otomatik olarak sizin için geçerli olur. Uygulama yapımcısı hiçbir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir.</p><p><strong>Ortaklık Beyanı:</strong> Bu uygulama bağımsız bir eBay Affiliate Marketing platformudur. eBay Inc. ve diğer perakendecilere ait ortaklık bağlantıları görüntüler. Bağlantılı sitelerde gösterilen fiyatlar, stok durumu ve promosyonlar herhangi bir zamanda değişebilir. Bu uygulama eBay Inc. tarafından sahiplenilmemekte, işletilmemekte veya onaylanmamaktadır. eBay Inc. ticari markaları dahil tüm ticari markalar, telif hakları, veritabanı hakları ve diğer fikri mülkiyet hakları ilgili sahiplerine aittir.</p><p>Uygulamayı kopyalama, değiştirme, kaynak kodunu çıkarma, başka dillere çevirme veya türev sürümler oluşturma izniniz yoktur. Uygulamanın kendisiyle ilgili tüm fikri mülkiyet hakları Daa Studio'ya aittir.</p><p>Daa Studio, uygulamanın kullanışlı ve verimli olmasını sağlamayı taahhüt eder. Herhangi bir zamanda değişiklik yapma veya hizmetleri için ücret alma hakkımızı saklı tutarız. Ne için ödeme yaptığınızı açıkça belirtmeden asla ücret almayız.</p><p>Uygulama, Hizmetimizi sağlamak için bize sağladığınız kişisel verileri saklar ve işler. Telefonunuzu ve uygulamaya erişimi güvende tutmak sizin sorumluluğunuzdadır. Telefonunuzu jailbreak veya root yapmamanızı öneririz.</p><p>Uygulama, kendi Kullanım Şartlarını beyan eden üçüncü taraf hizmetleri kullanır: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><p>Belirli işlevler aktif bir internet bağlantısı gerektirir. Wi-Fi veya veri ödeneği eksikliği nedeniyle uygulamanın tam işlevsellikte çalışmamasından Daa Studio sorumlu tutulamaz.</p><p>Daa Studio, eBay Inc. veya diğer perakendecilere ait bağlantılar üzerinden yapılan alışverişler de dahil olmak üzere, uygulamanın bu işlevselliğine tamamen güvenmeniz sonucunda yaşadığınız doğrudan veya dolaylı herhangi bir kayıp için sorumluluk kabul etmez.</p><p>Uygulamayı güncelleyebiliriz. Size sunulduğunda güncellemeleri kabul etmeyi taahhüt edersiniz. Uygulamayı sağlamayı durdurabilir ve kullanımı sonlandırabiliriz.</p><h4>Değişiklikler</h4><p>Kullanım Şartlarımızı zaman zaman güncelleyebiliriz. Bu sayfayı periyodik olarak incelemeniz önerilir. Bu şartlar 2026 yılından itibaren geçerlidir.</p><h4>Bize Ulaşın</h4><p>Sorularınız için daastudio42@gmail.com adresinden bizimle iletişime geçin.</p>"
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function openPlayStore() { window.location.href = PLAY_URL; }
+
+  var currentLang = "en";
+  try { var savedLang = localStorage.getItem("lang"); if (savedLang && I18N[savedLang]) currentLang = savedLang; } catch(e) {}
+
+  var appMode = false;
+  try { var savedMode = localStorage.getItem("appMode"); if (savedMode !== null) appMode = savedMode === "true"; } catch(e) {}
+
+  var openState = {};
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var sw = $("themeSwitch");
+    if (sw) sw.classList.toggle("on", theme === "dark");
+    try { localStorage.setItem("theme", theme); } catch(e) {}
+  }
+
+  function applyAppMode(mode, sendMessage) {
+    appMode = mode;
+    var sw = $("appModeSwitch");
+    var label = $("appModeLabel");
+    if (sw) sw.classList.toggle("on", mode);
+    if (label) label.textContent = mode ? t("openInApp") : t("openInMedia");
+    try { localStorage.setItem("appMode", String(mode)); } catch(e) {}
+    if (sendMessage && window.AppInventor) {
+      window.AppInventor.setWebViewString(mode ? "webview_acik" : "webview_kapali");
+    }
+  }
+
+  function t(key) {
+    var dict = I18N[currentLang] || I18N.en;
+    if (dict[key] !== undefined) return dict[key];
+    if (I18N.en[key] !== undefined) return I18N.en[key];
+    return key;
+  }
+  function groupName(key) {
+    var g = (GRP[currentLang] && GRP[currentLang][key]) || (GRP.en && GRP.en[key]) || key;
+    return g;
+  }
+
+  function renderAccordion() {
+    var list = $("accList");
+    if (!list) return;
+    list.innerHTML = "";
+
+    GROUPS.forEach(function(grp){
+      var item = document.createElement("div");
+      item.className = "acc-item" + (openState[grp.key] ? " open" : "");
+      item.id = "acc-" + grp.key;
+
+      var head = document.createElement("button");
+      head.type = "button";
+      head.className = "acc-head";
+      head.innerHTML =
+        '<div class="acc-ico">' + grp.icon + '</div>' +
+        '<div class="acc-body-wrap">' +
+          '<div class="acc-name">' + groupName(grp.key) + '</div>' +
+          '<div class="acc-sub">' + t("explore") + '</div>' +
+        '</div>' +
+        '<span class="acc-count">' + grp.items.length + '</span>' +
+        '<span class="acc-chevron">▼</span>';
+
+      var panel = document.createElement("div");
+      panel.className = "acc-panel";
+
+      grp.items.forEach(function(it){
+        var row = document.createElement("div");
+        row.style.display = "flex";
+        row.style.alignItems = "center";
+        row.style.borderTop = "1px solid var(--border)";
+
+        var a = document.createElement("a");
+        a.className = "sub-link";
+        a.style.flex = "1";
+        a.style.borderTop = "none";
+        a.href = it[1];
+        a.target = "_self";
+        a.rel = "noopener noreferrer";
+        a.innerHTML = '<span class="sub-bullet"></span><span class="sub-name">' + it[0] + '</span><span class="sub-go">↗</span>';
+
+        var share = document.createElement("button");
+        share.type = "button";
+        share.className = "sub-share";
+        share.style.marginRight = "10px";
+        share.textContent = "📤";
+        share.setAttribute("aria-label", "Share");
+        share.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          copyToClipboard(it[1], function(){ showToast(t("shareCopied")); });
+        });
+
+        row.appendChild(a);
+        row.appendChild(share);
+        panel.appendChild(row);
+      });
+
+      head.addEventListener("click", function(){ toggleAcc(grp.key); });
+      item.appendChild(head);
+      item.appendChild(panel);
+      list.appendChild(item);
+
+      if (openState[grp.key]) panel.style.maxHeight = panel.scrollHeight + "px";
+    });
+
+    var total = 0;
+    GROUPS.forEach(function(g){ total += g.items.length; });
+    $("catCount").textContent = total + " " + t("items");
+  }
+
+  function toggleAcc(key) {
+    var item = $("acc-" + key);
+    if (!item) return;
+    var panel = item.querySelector(".acc-panel");
+    if (openState[key]) {
+      openState[key] = false;
+      panel.style.maxHeight = "0px";
+      item.classList.remove("open");
+    } else {
+      openState[key] = true;
+      item.classList.add("open");
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    }
+  }
+
+  function openAcc(key, scroll) {
+    if (!openState[key]) toggleAcc(key);
+    if (scroll !== false) {
+      var item = $("acc-" + key);
+      if (item) setTimeout(function(){ item.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
+    }
+  }
+
+  $("expandAllBtn").addEventListener("click", function(){
+    GROUPS.forEach(function(g){ if (!openState[g.key]) openState[g.key] = true; });
+    renderAccordion();
+  });
+  $("collapseAllBtn").addEventListener("click", function(){
+    openState = {};
+    renderAccordion();
+  });
+
+  function renderQuickAndFeatured() {
+    var quickStrip = $("quickStrip");
+    var featGrid = $("featuredGrid");
+    quickStrip.innerHTML = "";
+    featGrid.innerHTML = "";
+
+    GROUPS.forEach(function(grp){
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "quick-chip";
+      chip.innerHTML = '<span class="qi">' + grp.icon + '</span><span>' + groupName(grp.key) + '</span>';
+      chip.addEventListener("click", function(){ openAcc(grp.key); });
+      quickStrip.appendChild(chip);
+    });
+
+    GROUPS.slice(0, 8).forEach(function(grp){
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "feat-card";
+      card.innerHTML =
+        '<div class="feat-icon">' + grp.icon + '</div>' +
+        '<div class="feat-name">' + groupName(grp.key) + '</div>' +
+        '<div class="feat-go">' + t("explore") + ' ↗</div>';
+      card.addEventListener("click", function(){ openAcc(grp.key); });
+      featGrid.appendChild(card);
+    });
+  }
+
+  function renderPromoList() {
+    var list = $("promoList");
+    if (!list) return;
+    list.innerHTML = "";
+    var empty = document.createElement("div");
+    empty.className = "promo-empty";
+    empty.innerHTML =
+      '<div class="pe-icon">🎟️</div>' +
+      '<h3>' + t("promoEmptyTitle") + '</h3>' +
+      '<p>' + t("promoEmptyText") + '</p>';
+    list.appendChild(empty);
+  }
+
+  var stars = Array.prototype.slice.call(document.querySelectorAll("#stars .star"));
+  function paintStars(v) {
+    stars.forEach(function(s){ s.classList.toggle("lit", parseInt(s.getAttribute("data-v"), 10) <= v); });
+  }
+  stars.forEach(function(star){
+    var v = parseInt(star.getAttribute("data-v"), 10);
+    star.addEventListener("mouseenter", function(){
+      stars.forEach(function(s){ s.classList.toggle("hovered", parseInt(s.getAttribute("data-v"), 10) <= v); });
+    });
+    star.addEventListener("mouseleave", function(){ stars.forEach(function(s){ s.classList.remove("hovered"); }); });
+    star.addEventListener("click", function(){ paintStars(v); setTimeout(openPlayStore, 280); });
+  });
+  $("rateBtn").addEventListener("click", function(e){ e.preventDefault(); openPlayStore(); });
+
+  function copyToClipboard(text, cb) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(cb).catch(function(){ fbCopy(text, cb); });
+    } else { fbCopy(text, cb); }
+  }
+  function fbCopy(text, cb) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+  var toast = $("toast");
+  function showToast(msg) {
+    if (msg) toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function(){ toast.classList.remove("show"); }, 2000);
+  }
+  $("copyBtn").addEventListener("click", function(){
+    var btn = this;
+    copyToClipboard("daastudio42@gmail.com", function(){
+      btn.classList.add("copied");
+      showToast(t("copied"));
+      setTimeout(function(){ btn.classList.remove("copied"); }, 1800);
+    });
+  });
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "en";
+    currentLang = lang;
+    try { localStorage.setItem("lang", lang); } catch(e) {}
+
+    document.querySelectorAll(".lang-btn").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
+    });
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      var val = t(k);
+      if (val !== undefined) el.textContent = val;
+    });
+
+    $("toast").textContent = t("copied");
+    $("privacyBody").innerHTML = PRIVACY[currentLang] || PRIVACY.en;
+    $("termsBody").innerHTML = TERMS[currentLang] || TERMS.en;
+
+    var label = $("appModeLabel");
+    if (label) label.textContent = appMode ? t("openInApp") : t("openInMedia");
+
+    renderQuickAndFeatured();
+    renderAccordion();
+    renderPromoList();
+  }
+
+  var langGrid = $("langGrid");
+  LANGS.forEach(function(L){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lang-btn";
+    b.setAttribute("data-lang", L.code);
+    b.innerHTML = '<span class="flag">' + L.flag + '</span><span>' + L.label + '</span>';
+    b.addEventListener("click", function(){ applyLang(L.code); });
+    langGrid.appendChild(b);
+  });
+
+  $("themeSwitch").addEventListener("click", function(){
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  $("appModeSwitch").addEventListener("click", function(){
+    applyAppMode(!appMode, true);
+  });
+  applyTheme(localStorage.getItem("theme") || "dark");
+
+  function openModal(name) {
+    var el = $(name + "Modal");
+    if (el) el.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(name) {
+    var el = $(name + "Modal");
+    if (el) el.classList.remove("open");
+    if (!document.querySelector(".modal-ov.open")) document.body.style.overflow = "";
+  }
+  $("settingsBtn").addEventListener("click", function(){ openModal("settings"); });
+  document.querySelectorAll("[data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ closeModal(b.getAttribute("data-close")); });
+  });
+  document.querySelectorAll(".legal-btn").forEach(function(b){
+    b.addEventListener("click", function(){ openModal(b.getAttribute("data-modal")); });
+  });
+  document.querySelectorAll(".modal-ov").forEach(function(ov){
+    ov.addEventListener("click", function(e){
+      if (e.target === ov) { ov.classList.remove("open"); if (!document.querySelector(".modal-ov.open")) document.body.style.overflow = ""; }
+    });
+  });
+
+  var pages = { home: "page-home", promo: "page-promo", info: "page-info" };
+  function showPage(name) {
+    if (!pages[name]) name = "home";
+    Object.keys(pages).forEach(function(k){
+      var el = $(pages[k]);
+      if (el) el.classList.toggle("active", k === name);
+    });
+    document.querySelectorAll(".nav-btn").forEach(function(n){
+      n.classList.toggle("active", n.getAttribute("data-page") === name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".nav-btn[data-page]").forEach(function(item){
+    item.addEventListener("click", function(){ showPage(item.getAttribute("data-page")); });
+  });
+
+  applyLang(currentLang);
+  applyAppMode(appMode, false);
+})();
+</script>
+</body>
+</html>
